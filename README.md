@@ -1,4 +1,4 @@
-# Portfolio · Yeray Villalba
+# Portfolio · Yeray Villalba Rosales
 
 Portfolio de arte 3D (Blender, Substance 3D Painter, Unity, Unreal Engine).
 Página estática de un solo archivo (`index.html`), bilingüe ES/EN, con visores 3D (three.js).
