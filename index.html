@@ -497,6 +497,20 @@ html.pre #lang{opacity:0}html.intro #lang{animation:fadein .8s 1.8s both}
 .ab-p{overflow-wrap:break-word;text-wrap:balance}
 @media(max-width:480px){.game{padding:.8rem 1.1rem .9rem;margin-left:0!important}.game .g-s{font-size:.66rem;letter-spacing:.12em}.game .g-t{font-size:clamp(1.55rem,7.4vw,2.2rem);text-wrap:balance}.game .g-l{font-size:.74rem;letter-spacing:.1em}}
 @media(max-width:400px){.mosaic.port.r3 .ph.feat .v3d-t{display:none}}
+.xl-b{position:absolute;z-index:6;right:14px;bottom:calc(6px + .3rem);width:1.9rem;height:1.9rem;display:grid;place-items:center;padding:0;border-radius:50%;background:#0b0a09e6;border:2px solid var(--c,#f08a3c);color:#efe6d2;cursor:pointer;pointer-events:auto;transition:transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.xl-b svg{width:62%;height:62%}.xl-b:hover,.xl-b:focus-visible{transform:scale(1.12);background:var(--c,#f08a3c);color:#0b0a09;outline:0}
+.feat .xl-b{bottom:.3rem;right:14px}.dk .xl-b{right:8px;bottom:8px;width:1.7rem;height:1.7rem}
+html.xl-open,html.xl-open body{overflow:hidden!important}
+#xl{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#050404ee;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overscroll-behavior:contain;touch-action:none;animation:xlin .25s ease both}
+#xl[hidden]{display:none}@keyframes xlin{from{opacity:0}to{opacity:1}}
+.xl-frame{position:relative;width:min(94vw,1240px);height:min(84vh,84dvh,920px);border:3px solid var(--xc,#f08a3c);border-radius:14px;box-shadow:0 0 0 3px #0b0a09,0 0 70px color-mix(in srgb,var(--xc,#f08a3c) 35%,transparent),0 30px 60px #000c;overflow:hidden;background:#0b0a09}
+.xl-slot{position:absolute;inset:0}
+.xl-x{position:absolute;z-index:3;top:12px;right:12px;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--xc,#f08a3c);background:#0b0a09e6;color:#efe6d2;font:700 1.1rem/1 Jost,sans-serif;cursor:pointer;display:grid;place-items:center}
+.xl-x:hover,.xl-x:focus-visible{background:var(--xc,#f08a3c);color:#0b0a09;outline:0}
+.xl-h{position:absolute;z-index:3;left:50%;bottom:14px;translate:-50% 0;max-width:calc(100% - 24px);padding:.4rem 1rem;border-radius:99px;background:#0b0a09c0;color:#efe6d2;font:600 .74rem Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;pointer-events:none}
+@media(max-width:560px){.xl-frame{width:100vw;height:100dvh;height:100vh;border-radius:0;border-width:0}.xl-h{font-size:.62rem;bottom:max(14px,env(safe-area-inset-bottom))}.xl-x{top:max(12px,env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){#xl{animation:none}}
+figure.v3d:not(.feat)>.xl-b{top:36px;bottom:auto;right:12px;width:1.7rem;height:1.7rem}
 </style>
 </head>
 <body>
@@ -4412,12 +4426,12 @@ async function init(){started=true;
   ctl=new OrbitControls(cam,ren.domElement);ctl.enablePan=false;ctl.enableDamping=true;ctl.dampingFactor=.08;
   ctl.minDistance=3.2;ctl.maxDistance=9;ctl.minPolarAngle=.6;ctl.maxPolarAngle=2.5;ctl.autoRotate=!rmq;ctl.autoRotateSpeed=1.6;
   ren.domElement.style.touchAction='pan-y';
-  el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagation()},{capture:true,passive:true});
+  el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey&&!document.documentElement.classList.contains('xl-open'))e.stopImmediatePropagation()},{capture:true,passive:true});
   ctl.addEventListener('start',()=>{clearTimeout(idle);ctl.autoRotate=false;fig.classList.add('used')});
   ctl.addEventListener('end',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!rmq)ctl.autoRotate=true},3500)});
   
   new ResizeObserver(size).observe(el);size();loop()}
-function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const a0=w/h;if(obj&&size.a&&Math.abs(a0-size.a)>.04)fit();size.a=a0;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix();ren.render(scene,cam)}
+function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const a0=w/h;if(obj&&size.a&&Math.abs(a0-size.a)>.04)fit();size.a=a0;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.fov=(w/h<1&&el.closest('#xl'))?2*Math.atan(Math.tan(14*Math.PI/180)/(w/h))*180/Math.PI:28;cam.updateProjectionMatrix();ren.render(scene,cam)}
 function loop(){if(raf||!vis||!ren||!ctl)return;const t=()=>{raf=0;if(!vis)return;ctl.update();ren.render(scene,cam);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!started)init();else loop()}},{rootMargin:'150px'}).observe(el);
 })();
@@ -4466,12 +4480,12 @@ document.querySelectorAll('.v3d-c[data-m^="prop-"]').forEach(el=>{
     ctl=new OrbitControls(cam,ren.domElement);ctl.enablePan=false;ctl.enableDamping=true;ctl.dampingFactor=.08;
     ctl.minDistance=el.dataset.card?3.2:2.6;ctl.maxDistance=9;ctl.autoRotate=!rmq;ctl.autoRotateSpeed=1.8;
     ren.domElement.style.touchAction='pan-y';
-    el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagation()},{capture:true,passive:true});
+    el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey&&!document.documentElement.classList.contains('xl-open'))e.stopImmediatePropagation()},{capture:true,passive:true});
     ctl.addEventListener('start',()=>{clearTimeout(idle);ctl.autoRotate=false;(fig.closest('.v3d')||fig).classList.add('used')});
     ctl.addEventListener('end',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!rmq)ctl.autoRotate=true},3500)});
     ro=new ResizeObserver(size);ro.observe(el);size();loop()}
   function teardown(){if(!started)return;cancelAnimationFrame(raf);raf=0;clearTimeout(idle);try{ro&&ro.disconnect()}catch(e){}if(ctl)ctl.dispose();if(scene)scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{for(const k in m){if(m[k]&&m[k].isTexture)m[k].dispose()}m.dispose()})});if(ren){ren.dispose();try{ren.forceContextLoss()}catch(e){}if(ren.domElement.parentNode)ren.domElement.remove()}ren=scene=cam=ctl=null;started=false}
-  function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix();ren.render(scene,cam)}
+  function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.fov=(w/h<1&&el.closest('#xl'))?2*Math.atan(Math.tan(14*Math.PI/180)/(w/h))*180/Math.PI:28;cam.updateProjectionMatrix();ren.render(scene,cam)}
   function loop(){if(raf||!vis||!ren||!ctl)return;const t=()=>{raf=0;if(!vis)return;ctl.update();ren.render(scene,cam);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)}
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!started)init();else loop()}},{rootMargin:'150px'}).observe(el);
   new IntersectionObserver(es=>{if(!es[0].isIntersecting&&ctl)teardown()},{rootMargin:'260px'}).observe(el);
@@ -4481,7 +4495,7 @@ document.querySelectorAll('.deck .dk').forEach(c=>c.addEventListener('pointerdow
 </script>
 <script>
 (function(){
-var D={"Yeray Villalba · Arte 3D":"Yeray Villalba · 3D Art","Sobre mí":"About me","Arte 3D":"3D Art","Soy":"I'm",", artista 3D de Málaga y estudiante de la":", a 3D artist from Málaga and a student at the","Escuela Superior de Videojuegos EVAD":"EVAD Higher School of Video Games","Herramientas":"Tools","Contacto":"Contact","Estilo realista":"Realistic style","Estilo cartoon":"Cartoon style","Arrastra para mover":"Drag to move","Visor 3D":"3D viewer","Ver en itch.io":"View on itch.io","Ladrillo":"Brick","Generador":"Generator","Arrastra las cartas para moverlas":"Drag the cards to move them","Artefactos":"Artifacts","Pozo":"Well","Edificios":"Buildings","Jam Navidad EVAD 2025":"EVAD Christmas Jam 2025","Antorcha de pared":"Wall torch","Muro de madera":"Wooden wall","Lámpara antorcha":"Torch lamp","Barril":"Barrel","Ampliar":"Enlarge","Visor de imágenes":"Image viewer","Cerrar":"Close","Anterior":"Previous","Siguiente":"Next","Alejar":"Zoom out","Acercar":"Zoom in","Cargando modelo…":"Loading model…","Tu navegador no admite 3D":"Your browser doesn't support 3D","No se pudo cargar el modelo":"Couldn't load the model"};
+var D={"Yeray Villalba · Arte 3D":"Yeray Villalba · 3D Art","Sobre mí":"About me","Arte 3D":"3D Art","Soy":"I'm",", artista 3D de Málaga y estudiante de la":", a 3D artist from Málaga and a student at the","Escuela Superior de Videojuegos EVAD":"EVAD Higher School of Video Games","Herramientas":"Tools","Contacto":"Contact","Estilo realista":"Realistic style","Estilo cartoon":"Cartoon style","Arrastra para mover":"Drag to move","Visor 3D":"3D viewer","Ver en itch.io":"View on itch.io","Ladrillo":"Brick","Generador":"Generator","Arrastra las cartas para moverlas":"Drag the cards to move them","Artefactos":"Artifacts","Pozo":"Well","Edificios":"Buildings","Jam Navidad EVAD 2025":"EVAD Christmas Jam 2025","Antorcha de pared":"Wall torch","Muro de madera":"Wooden wall","Lámpara antorcha":"Torch lamp","Barril":"Barrel","Ampliar":"Enlarge","Visor de imágenes":"Image viewer","Cerrar":"Close","Anterior":"Previous","Siguiente":"Next","Alejar":"Zoom out","Acercar":"Zoom in","Cargando modelo…":"Loading model…","Ampliar visor 3D":"Expand 3D viewer","Cerrar visor":"Close viewer","Arrastra para mover · rueda o pellizco para acercar":"Drag to move · scroll or pinch to zoom","Tu navegador no admite 3D":"Your browser doesn't support 3D","No se pudo cargar el modelo":"Couldn't load the model"};
 var ATT=['alt','aria-label','title'],lang='es',tx=new WeakMap(),at=new WeakMap(),root=document.documentElement;
 function tr(v,rec){var src=(rec&&v===rec.t)?rec.o:v;var m=src.match(/^(\s*)([\s\S]*?)(\s*)$/),e=D[m[2]];return e===undefined?null:{o:src,t:m[1]+e+m[3]}}
 function text(n){var v=n.nodeValue,rec=tx.get(n);
@@ -4514,6 +4528,39 @@ document.getElementById('lang').addEventListener('click',function(){set(lang==='
 function go(){c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}
 av.addEventListener('click',go);
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(go,500)}},{threshold:.6});io.observe(av)}else go();
+})();
+</script>
+<script>
+(function(){
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+var ov=document.createElement('div');ov.id='xl';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ov.innerHTML='<div class="xl-frame"><div class="xl-slot"></div><button type="button" class="xl-x" aria-label="Cerrar visor">&#10005;</button><div class="xl-h">Arrastra para mover · rueda o pellizco para acercar</div></div>';
+document.body.appendChild(ov);
+var frame=ov.querySelector('.xl-frame'),slot=ov.querySelector('.xl-slot'),root=document.documentElement,cur=null;
+function open(el,btn){if(cur)return;
+ var cs=getComputedStyle(el),mark=document.createComment('v3d');el.parentNode.insertBefore(mark,el);
+ cur={el:el,mark:mark,btn:btn,style:el.getAttribute('style'),cv:el.querySelector('canvas'),ta:null};
+ var col=cs.getPropertyValue('--c')||getComputedStyle(el.parentNode).getPropertyValue('--c')||'#f08a3c';
+ frame.style.setProperty('--xc',(col||'#f08a3c').trim()||'#f08a3c');
+ el.style.backgroundImage=cs.backgroundImage;el.style.backgroundColor=cs.backgroundColor;el.style.position='absolute';el.style.inset='0';
+ slot.appendChild(el);if(cur.cv){cur.ta=cur.cv.style.touchAction;cur.cv.style.touchAction='none'}
+ ov.hidden=false;root.classList.add('xl-open');ov.querySelector('.xl-x').focus({preventScroll:true});
+ setTimeout(function(){window.dispatchEvent(new Event('resize'))},60)}
+function close(){if(!cur)return;var c=cur;cur=null;
+ if(c.cv)c.cv.style.touchAction=c.ta||'pan-y';
+ if(c.style==null)c.el.removeAttribute('style');else c.el.setAttribute('style',c.style);
+ c.mark.parentNode.insertBefore(c.el,c.mark);c.mark.remove();
+ ov.hidden=true;root.classList.remove('xl-open');if(c.btn)c.btn.focus({preventScroll:true});
+ setTimeout(function(){window.dispatchEvent(new Event('resize'))},60)}
+ov.querySelector('.xl-x').addEventListener('click',close);
+ov.addEventListener('pointerdown',function(e){if(e.target===ov)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)close()});
+function mk(host){if(host.querySelector(':scope>.xl-b'))return;var el=host.querySelector('.v3d-c');if(!el)return;
+ var b=document.createElement('button');b.type='button';b.className='xl-b';b.setAttribute('aria-label','Ampliar visor 3D');b.title='Ampliar visor 3D';b.innerHTML=ICON;
+ ['pointerdown','mousedown','touchstart'].forEach(function(t){b.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+ b.addEventListener('click',function(e){e.stopPropagation();open(host.querySelector('.v3d-c'),b)});host.appendChild(b)}
+document.querySelectorAll('figure.v3d:not(.deck)').forEach(mk);
+document.querySelectorAll('.deck .dk').forEach(mk);
 })();
 </script>
 </body>
