@@ -4370,12 +4370,16 @@ addEventListener('resize',()=>{if(!lb.hidden)apply()});
 })();
 /* Título estilo postal (liso) */
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="#f9d77a"/><stop offset="1" stop-color="#f0a64a"/></linearGradient></defs></svg>');
-function pc(t,fs,len){const w=len+60,h=fs*1.05,y=fs*.86,sw=fs*.075;
-  const tx=a=>'<text x="'+w/2+'" y="'+y+'" text-anchor="middle" textLength="'+len+'" lengthAdjust="spacingAndGlyphs" '+a+'>'+t+'</text>';
-  let o='';for(let i=14;i>=1;i--){const k=i>10?'#2a0f10':'#8a2b1c';o+=tx('transform="translate('+i*.9+' '+i*.9+')" fill="'+k+'" stroke="'+k+'" stroke-width="'+sw+'" stroke-linejoin="round"')}
-  o+=tx('fill="#f6ecd6" stroke="#f6ecd6" stroke-width="'+fs*.075+'" stroke-linejoin="round"')+tx('fill="#1b0b10" stroke="#1b0b10" stroke-width="'+fs*.03+'" stroke-linejoin="round"')+tx('fill="url(#cg)"');
+function pc(t,fs,len){const w=len+60,h=fs*1.05,y=fs*.86,sw=fs*.075,gid='cg'+Math.random().toString(36).slice(2,7);
+  const tx=a=>'<text x="'+w/2+'" y="'+y+'" text-anchor="middle" '+a+'>'+t+'</text>';
+  let o='<defs><linearGradient id="'+gid+'" gradientUnits="userSpaceOnUse" x1="0" y1="'+(y-fs*.78)+'" x2="0" y2="'+y+'"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="#f9d77a"/><stop offset="1" stop-color="#f0a64a"/></linearGradient></defs>';
+  for(let i=14;i>=1;i--){const k=i>10?'#2a0f10':'#8a2b1c';o+=tx('transform="translate('+i*.9+' '+i*.9+')" fill="'+k+'" stroke="'+k+'" stroke-width="'+sw+'" stroke-linejoin="round"')}
+  o+=tx('fill="#f6ecd6" stroke="#f6ecd6" stroke-width="'+fs*.075+'" stroke-linejoin="round"')+tx('fill="#1b0b10" stroke="#1b0b10" stroke-width="'+fs*.03+'" stroke-linejoin="round"')+tx('fill="url(#'+gid+')"');
   return '<svg viewBox="0 -'+fs*.06+' '+w+' '+(h+fs*.1)+'" font-family="Anton,Impact,\'Arial Narrow\',sans-serif" font-size="'+fs+'" role="img" aria-label="'+t+'">'+o+'</svg>'}
-document.getElementById('homeTitle').innerHTML=pc('PORTFOLIO',250,820);
+(function(){const el=document.getElementById('homeTitle');
+ function build(){el.innerHTML=pc('PORTFOLIO',250,820);const sv=el.querySelector('svg'),ts=sv.querySelectorAll('text'),f=ts[ts.length-1];
+  try{const bb=f.getBBox();if(bb.width>40){const pad=34,x0=bb.x-pad,wv=bb.width+pad*2+16,y0=bb.y-pad*.6,hv=bb.height+pad*1.4+16;sv.setAttribute('viewBox',x0+' '+y0+' '+wv+' '+hv)}}catch(e){}}
+ build();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);})();
 /* Luciérnagas en cada sección */
 document.querySelectorAll('.top,.lane').forEach(l=>{if(l.id==='fin')return;for(let i=0;i<14;i++){const k=document.createElement('i');k.className='mote';k.style.cssText='left:'+(Math.random()*96).toFixed(1)+'%;top:'+(Math.random()*92).toFixed(1)+'%;--d:'+(Math.random()*6).toFixed(2)+'s;--t:'+(6+Math.random()*6).toFixed(1)+'s;--s:'+(3+Math.random()*4).toFixed(0)+'px';l.appendChild(k)}});
 /* Objetos 3D de alambre que giran */
@@ -4600,5 +4604,7 @@ document.querySelectorAll('.deck .dk').forEach(mk);
 <script>
 document.getElementById('toTop').addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})});
 </script>
+<script>(function(){var sp=document.querySelector('.tagline span');if(!sp)return;function fit(){sp.style.fontSize='';var avail=document.documentElement.clientWidth-24,fs=parseFloat(getComputedStyle(sp).fontSize);var g=0;while(sp.offsetWidth>avail&&fs>10&&g++<60){fs-=.5;sp.style.fontSize=fs+'px'}}
+fit();setTimeout(fit,400);setTimeout(fit,1500);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();</script>
 </body>
 </html>
