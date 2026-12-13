@@ -486,6 +486,17 @@ html.pre #lang{opacity:0}html.intro #lang{animation:fadein .8s 1.8s both}
 .ab-b span{font:900 calc(clamp(7.2rem,30vw,15.5rem)*.42)/1 ValvePulp,Reaver,Impact,sans-serif;letter-spacing:.02em;color:#f08a3c;text-shadow:0 3px 0 #7a3d12,0 0 26px #f08a3c66;transform:translateY(2%)}
 @media(prefers-reduced-motion:reduce){.ab-coin.go{animation:none!important}}
 #c3{padding-bottom:0!important}#c3>:last-child{margin-bottom:0}
+@media(min-width:561px){.mosaic.port.r3{grid-template-columns:repeat(6,1fr)}
+.mosaic.port.r3 .ph.feat,.mosaic.port.r3 .ph.wide{grid-column:1/-1}
+.mosaic.port.r3 .ph:not(.feat):not(.wide){grid-column:span 3;width:min(100%,470px);justify-self:center}
+.mosaic.port.r3 .ph:nth-child(3){margin-top:0}.mosaic.port.r3 .ph:nth-child(4){margin-top:3rem}}
+@media(max-width:400px){nav>b{font-size:.86rem!important;padding:.3rem .7rem!important;white-space:nowrap}#lang{font-size:.9rem;padding:.3rem .7rem;right:.7rem}nav{padding-left:.7rem!important}
+.about .ab-head .pill{font-size:1.4rem;white-space:nowrap;padding-left:1rem;padding-right:1rem}.ab-av{width:clamp(5.4rem,28vw,7.2rem)!important}.ab-head{gap:.8rem}
+.ab-mail b{font-size:.68rem!important;letter-spacing:.02em!important;overflow-wrap:anywhere}.ab-mail .ico,.ab-art .ico{width:2.7rem!important;height:2.7rem!important}.ab-box{padding-left:1.2rem!important;padding-right:1.2rem!important}}
+@media(max-width:340px){nav>b{font-size:.78rem!important}}
+.ab-p{overflow-wrap:break-word;text-wrap:balance}
+@media(max-width:480px){.game{padding:.8rem 1.1rem .9rem;margin-left:0!important}.game .g-s{font-size:.66rem;letter-spacing:.12em}.game .g-t{font-size:clamp(1.55rem,7.4vw,2.2rem);text-wrap:balance}.game .g-l{font-size:.74rem;letter-spacing:.1em}}
+@media(max-width:400px){.mosaic.port.r3 .ph.feat .v3d-t{display:none}}
 </style>
 </head>
 <body>
@@ -4390,7 +4401,7 @@ function pose(n){if(!obj||!clips[n])return;cur=n;mix.stopAllAction();mix.clipAct
 }
 async function init(){started=true;
   try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){say('Tu navegador no admite 3D');return}
-  ren.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(ren.domElement);
+  ren.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(ren.domElement);ren.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());ren.domElement.addEventListener('webglcontextrestored',()=>{cancelAnimationFrame(raf);raf=0;ren.domElement.remove();started=false;if(vis)init()});
   scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(28,1,.1,50);cam.position.set(0,.15,5.4);
   scene.add(new THREE.HemisphereLight(0xffffff,0x6a4a4a,1.6));
   const d=new THREE.DirectionalLight(0xffffff,1.8);d.position.set(2.5,3,4);scene.add(d);
@@ -4406,7 +4417,7 @@ async function init(){started=true;
   ctl.addEventListener('end',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!rmq)ctl.autoRotate=true},3500)});
   
   new ResizeObserver(size).observe(el);size();loop()}
-function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix();ren.render(scene,cam)}
+function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;const a0=w/h;if(obj&&size.a&&Math.abs(a0-size.a)>.04)fit();size.a=a0;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix();ren.render(scene,cam)}
 function loop(){if(raf||!vis||!ren||!ctl)return;const t=()=>{raf=0;if(!vis)return;ctl.update();ren.render(scene,cam);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!started)init();else loop()}},{rootMargin:'150px'}).observe(el);
 })();
@@ -4441,10 +4452,10 @@ async function load(key,glow){
   const k=2.1/Math.max(s.x,s.y,s.z*1.0);grp.children.forEach(m=>{m.position.sub(c)});const w=new THREE.Group();w.add(grp);w.scale.setScalar(k);return w}
 document.querySelectorAll('.v3d-c[data-m^="prop-"]').forEach(el=>{
   const key=el.dataset.m.slice(5),fig=el.parentNode,hint=fig.querySelector('.v3d-h'),say=t=>{if(hint)hint.textContent=t};
-  let started=false,vis=false,ren,scene,cam,ctl,raf=0,idle;
+  let started=false,vis=false,ren,scene,cam,ctl,raf=0,idle,ro;
   async function init(){started=true;
     try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){say('Tu navegador no admite 3D');return}
-    ren.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(ren.domElement);
+    ren.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(ren.domElement);ren.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());ren.domElement.addEventListener('webglcontextrestored',()=>{teardown();if(vis)init()});
     scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(28,1,.1,50);cam.position.set(2.2,1.6,5.4);if(el.dataset.card)cam.position.multiplyScalar(.98);
     scene.add(new THREE.HemisphereLight(0xeaf8ff,0x1c3a42,1.5));
     const d=new THREE.DirectionalLight(0xffffff,2.4);d.position.set(3,4,4);scene.add(d);
@@ -4458,10 +4469,12 @@ document.querySelectorAll('.v3d-c[data-m^="prop-"]').forEach(el=>{
     el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagation()},{capture:true,passive:true});
     ctl.addEventListener('start',()=>{clearTimeout(idle);ctl.autoRotate=false;(fig.closest('.v3d')||fig).classList.add('used')});
     ctl.addEventListener('end',()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!rmq)ctl.autoRotate=true},3500)});
-    new ResizeObserver(size).observe(el);size();loop()}
+    ro=new ResizeObserver(size);ro.observe(el);size();loop()}
+  function teardown(){if(!started)return;cancelAnimationFrame(raf);raf=0;clearTimeout(idle);try{ro&&ro.disconnect()}catch(e){}if(ctl)ctl.dispose();if(scene)scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{for(const k in m){if(m[k]&&m[k].isTexture)m[k].dispose()}m.dispose()})});if(ren){ren.dispose();try{ren.forceContextLoss()}catch(e){}if(ren.domElement.parentNode)ren.domElement.remove()}ren=scene=cam=ctl=null;started=false}
   function size(){if(!ren||!scene)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);ren.domElement.style.width='100%';ren.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix();ren.render(scene,cam)}
   function loop(){if(raf||!vis||!ren||!ctl)return;const t=()=>{raf=0;if(!vis)return;ctl.update();ren.render(scene,cam);raf=requestAnimationFrame(t)};raf=requestAnimationFrame(t)}
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!started)init();else loop()}},{rootMargin:'150px'}).observe(el);
+  new IntersectionObserver(es=>{if(!es[0].isIntersecting&&ctl)teardown()},{rootMargin:'260px'}).observe(el);
 });
 document.querySelectorAll('.deck .dk').forEach(c=>c.addEventListener('pointerdown',()=>{c.parentNode.querySelectorAll('.dk').forEach(x=>x.classList.toggle('up',x===c))}));
 })();
