@@ -529,6 +529,16 @@ footer{display:flex;flex-direction:column;align-items:center;gap:1.1rem}footer p
 .totop:hover svg,.totop:focus-visible svg{color:#0b0a09;transform:translateY(-3px)}
 .totop:active{transform:translateY(2px);box-shadow:0 3px 0 #7a3d12}
 @media(max-width:560px){.dr-top{gap:1.2rem}.dr-top .game{margin-left:0!important}.itch{flex-basis:100%;max-width:100%}}
+.itch{position:relative;display:block;flex:0 1 330px!important;width:min(100%,330px);max-width:330px!important;aspect-ratio:315/250;border-radius:8px;overflow:hidden;text-decoration:none;color:#efe6d2;background:linear-gradient(135deg,#1a1512,#0b0a09);box-shadow:0 0 0 3px #0b0a09,0 0 0 6px var(--c),0 16px 32px #000a;transform:rotate(1.4deg);transition:transform .3s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s}
+.itch:hover,.itch:focus-visible{transform:rotate(0) translateY(-5px) scale(1.03);box-shadow:0 0 0 3px #0b0a09,0 0 0 6px var(--c),0 0 34px color-mix(in srgb,var(--c) 55%,transparent),0 22px 38px #000b;outline:0}
+.itch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.itch::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000c);pointer-events:none}
+.itch .it-l{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:.7rem 1rem;font:700 .8rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.itch .it-l b{color:var(--c);font-size:1.05rem}
+.itch .it-t{display:none;position:absolute;inset:0;z-index:1;padding:1rem;align-items:center;justify-content:center;text-align:center;font:400 clamp(1.6rem,6vw,2.4rem)/1 ValvePulp,serif;text-transform:uppercase;color:var(--c)}
+.itch.nocover img{display:none}.itch.nocover .it-t{display:flex}
+@media(max-width:560px){.itch{flex-basis:100%!important;width:100%;max-width:100%!important;aspect-ratio:315/200}}
+@media(prefers-reduced-motion:reduce){.itch{transition:none}}
 </style>
 </head>
 <body>
@@ -4275,9 +4285,9 @@ const lanes=[
 {id:'c1',l:'D',name:'Doorman',sub:'Estilo realista',bg:'#2a190c',c:'#f08a3c',k:'ico',imgs:DOORMAN},
 {id:'c2',l:'R',name:'Raptor',sub:'Estilo cartoon',bg:'#2a0f12',c:'#e0504a',k:'torus',imgs:RAPTOR,v3d:'raptor'},
 {id:'c3',l:'P',name:'Props',bg:'#14262b',c:'#4ec9e0',k:'sphere',games:[
-  {tone:'dark',t:"Don't Record",s:'MEGAJAM EPIC AI 2026',u:'https://adrianfdez.itch.io/dont-record',id:5376132,props:[['ladrillo','Ladrillo'],['generador','Generador']],deck:{t:'Artefactos',cards:[['personita','Personita','#e8c84a','box'],['palos','Palos','#e24bd6'],['redondo','Redondo','#46d8e8']]}},
-  {tone:'red',eq:1,t:'Masked Hell',s:'GGJ 2025',u:'https://ser0killah.itch.io/masked-hell',id:5500654,props:[['torchwall','Antorcha de pared'],['woodwall','Muro de madera'],['lamptorch','Lámpara antorcha'],['barrel','Barril']]},
-  {tone:'beige',t:'The Birth Place',s:'Jam Navidad EVAD 2025',u:'https://famsky.itch.io/birth-place',id:4131674,props:[['portal','Portal'],['pozo','Pozo']],deck:{t:'Edificios',cards:[['edif1','Edificio 1','#e6dcc4'],['edif3','Edificio 3','#b98c5a'],['edif4','Edificio 4','#9fa6a3']]}}
+  {tone:'dark',t:"Don't Record",s:'MEGAJAM EPIC AI 2026',u:'https://adrianfdez.itch.io/dont-record',img:'https://img.itch.zone/aW1nLzMyMzQ3MDA0LnBuZw==/original/mVnuSD.png',props:[['ladrillo','Ladrillo'],['generador','Generador']],deck:{t:'Artefactos',cards:[['personita','Personita','#e8c84a','box'],['palos','Palos','#e24bd6'],['redondo','Redondo','#46d8e8']]}},
+  {tone:'red',eq:1,t:'Masked Hell',s:'GGJ 2025',u:'https://ser0killah.itch.io/masked-hell',img:'https://img.itch.zone/aW1nLzMzMTc4MTUzLnBuZw==/original/cEe5zy.png',props:[['torchwall','Antorcha de pared'],['woodwall','Muro de madera'],['lamptorch','Lámpara antorcha'],['barrel','Barril']]},
+  {tone:'beige',t:'The Birth Place',s:'Jam Navidad EVAD 2025',u:'https://famsky.itch.io/birth-place',img:'https://img.itch.zone/aW1nLzI0NjE5OTc5LnBuZw==/original/cOau8Y.png',props:[['portal','Portal'],['pozo','Pozo']],deck:{t:'Edificios',cards:[['edif1','Edificio 1','#e6dcc4'],['edif3','Edificio 3','#b98c5a'],['edif4','Edificio 4','#9fa6a3']]}}
 ]}
 ];
 function scene(seed,c){let s=seed*13+7;const r=()=>(s=(s*9301+49297)%233280)/233280;let o=`<rect width="160" height="90" fill="#0b0a09"/><rect y="40" width="160" height="50" fill="${c}" opacity=".13"/><circle cx="${20+r()*120}" cy="${14+r()*14}" r="${6+r()*5}" fill="${c}" opacity=".5"/>`,x=-4;while(x<160){const w=10+r()*18,h=20+r()*50;o+=`<rect x="${x}" y="${90-h}" width="${w}" height="${h}" fill="#141210" stroke="${c}" stroke-opacity=".3" stroke-width=".4"/>`;for(let y=90-h+4;y<87;y+=6)for(let q=x+2.5;q<x+w-3;q+=5)if(r()>.65)o+=`<rect x="${q}" y="${y}" width="2" height="3" fill="${r()>.82?'#e8622c':c}" opacity=".9"/>`;x+=w+1}
@@ -4295,7 +4305,7 @@ lanes.forEach((L,li)=>{
   else if(L.games){cls=null;const tile=(key,lab,k)=>`<figure class="ph fp v3d prop rv" style="${tilt(k)}"><div class="v3d-c" data-m="prop-${key}"></div><span class="v3d-ui"><span class="v3d-h">Arrastra para mover</span></span><span class="v3d-t">${lab}</span><span class="bd"><span class="num">${n}</span>${hex(L.c)}</span></figure>`;
     L.games.forEach(G=>{let t='';G.props.forEach(([key,lab],k)=>{t+=tile(key,lab,k);n++});
       if(G.deck){t+=`<figure class="ph fp v3d deck rv"><div class="cards">${G.deck.cards.map(([key,lab,col,glow],j)=>`<div class="dk c${j}" style="--cc:${col}"><div class="v3d-c" data-m="prop-${key}" data-card="1" data-rim="${col}" data-glow="${glow||''}"></div></div>`).join('')}</div><span class="v3d-ui"><span class="v3d-h">Arrastra las cartas para moverlas</span></span><span class="v3d-t">${G.deck.t}</span><span class="bd"><span class="num">${n}</span>${hex(L.c)}</span></figure>`;n++}
-      it+=`<div class="dr ${G.tone}"><div class="dr-top"><div class="game rv"><span class="g-s">${G.s}</span><span class="g-t">${G.t}</span></div><div class="itch rv"><iframe src="https://itch.io/embed/${G.id}?linkback=true&amp;border_width=0&amp;bg_color=${({dark:'0b0a09',beige:'2b251c',red:'2a0f12'})[G.tone]}&amp;fg_color=efe6d2&amp;link_color=${({dark:'e24bd6',beige:'d3a56b',red:'e0504a'})[G.tone]}&amp;border_color=${({dark:'0b0a09',beige:'2b251c',red:'2a0f12'})[G.tone]}" width="552" height="167" loading="lazy" title="${G.t} · itch.io"></iframe></div></div><div class="mosaic port props${G.eq?' eq':''}">${t}</div></div>`})}
+      it+=`<div class="dr ${G.tone}"><div class="dr-top"><div class="game rv"><span class="g-s">${G.s}</span><span class="g-t">${G.t}</span></div><a class="itch rv" href="${G.u}" target="_blank" rel="noopener noreferrer" aria-label="${G.t} · itch.io"><img src="${G.img}" alt="${G.t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.itch').classList.add('nocover')"><span class="it-t">${G.t}</span><span class="it-l">Ver en itch.io <b>&#8599;</b></span></a></div><div class="mosaic port props${G.eq?' eq':''}">${t}</div></div>`})}
   else L.f.forEach((t,k)=>{it+=`<figure class="ph f${t} rv" style="${tilt(k)}">${scene(li*7+k+1,L.c)}${bd(n)}</figure>`;n++});
   root.insertAdjacentHTML('beforeend',`<section class="lane" id="${L.id}" style="--bg2:${L.bg};--c:${L.c}"><svg class="sk2" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">${sky(li+5)}</svg><svg class="sk" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">${sky(li)}</svg><i class="sweep"></i><div class="col"><div class="head">${map(li+1,L.c,L.bg,n-1)}<div class="ttl"><div class="pill rv">${L.name}</div>${L.sub?`<p class="lsub rv">${L.sub}</p>`:''}</div><canvas class="wf hw" data-k="${L.k}" aria-hidden="true"></canvas></div>${cls?`<div class="${cls}">${it}</div>`:it}</div></section>`);
 });
